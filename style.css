@@ -1,0 +1,18 @@
+:root{--bg:#eef1f8;--card:#fff;--ink:#18213d;--soft:#55607d;--acc:#3346c4;--line:#d5dbeb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10152a;--card:#1a2140;--ink:#eef1fb;--soft:#aeb7d6;--acc:#8c9cff;--line:#2d3661;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10152a;--card:#1a2140;--ink:#eef1fb;--soft:#aeb7d6;--acc:#8c9cff;--line:#2d3661;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.7 "Nunito Sans",sans-serif;padding:32px 20px}
+main{max-width:640px;margin:auto}
+h1,h2{font-family:"Chakra Petch",sans-serif;line-height:1.15}
+header{border-bottom:4px solid var(--acc);padding-bottom:24px}
+.foto{width:88px;height:88px;border-radius:20px;background:var(--acc);color:var(--card);display:grid;place-items:center;font:700 34px "Chakra Petch",sans-serif;margin-bottom:20px}
+h1{font-size:clamp(2.2rem,9vw,3.4rem)}
+header p{color:var(--soft);font-size:1.1rem;margin-top:8px}
+section{margin-top:32px}
+h2{font-size:1.4rem;margin-bottom:10px}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 24px}
+dt{color:var(--soft)}
+dd{font-weight:600}
+.hobi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+footer{margin-top:40px;color:var(--soft);font-size:.9rem}
