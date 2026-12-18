@@ -494,3 +494,113 @@ footer {
     transition: none;
   }
 }
+
+/* Mobile & touch refinements */
+@media (max-width: 720px) {
+  body {
+    min-height: 100dvh;
+    padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-left)) max(28px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-right));
+  }
+
+  .glass-frame {
+    border-radius: 22px;
+    padding: 16px 14px 22px;
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+  }
+
+  .topbar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+  }
+
+  .topbar-nav {
+    order: 3;
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+    gap: 6px;
+  }
+
+  .topbar-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .topbar-nav a {
+    flex: 0 0 auto;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    font-size: 0.82rem;
+  }
+
+  .theme-btn {
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 0.78rem;
+  }
+
+  .hero {
+    margin: 4px auto 24px;
+  }
+
+  .foto {
+    width: 74px;
+    height: 74px;
+    border-radius: 22px;
+  }
+
+  .ubah-foto-btn {
+    min-height: 36px;
+    padding: 7px 14px;
+  }
+
+  h1 {
+    font-size: clamp(1.85rem, 8vw, 2.4rem);
+  }
+
+  .subtitle {
+    font-size: 0.94rem;
+  }
+
+  .glass-panel {
+    padding: 18px 16px;
+    border-radius: 18px;
+  }
+
+  .meta-strip {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .social-btn {
+    min-height: 52px;
+    justify-content: flex-start;
+    padding: 12px 14px;
+  }
+
+  .bg-glow,
+  body::before,
+  body::after {
+    filter: blur(56px);
+  }
+}
+
+@media (max-width: 390px) {
+  .brand-mark {
+    font-size: 0.88rem;
+  }
+
+  .tag {
+    font-size: 0.74rem;
+    padding: 4px 10px;
+  }
+}

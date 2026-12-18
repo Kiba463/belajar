@@ -199,3 +199,71 @@
     max-width: 94%;
   }
 }
+
+@media (max-width: 640px) {
+  .chat-shell {
+    gap: 12px;
+  }
+
+  .chat-header-card {
+    padding: 14px;
+    border-radius: 18px;
+    gap: 10px;
+  }
+
+  .chat-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    flex-shrink: 0;
+  }
+
+  .chat-title {
+    font-size: 1.18rem;
+  }
+
+  .chat-sub {
+    font-size: 0.8rem;
+  }
+
+  .chat-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .chat-reset-btn {
+    min-height: 36px;
+  }
+
+  .chat-thread {
+    min-height: 46dvh;
+    max-height: 58dvh;
+    padding: 14px;
+    border-radius: 18px;
+    gap: 10px;
+  }
+
+  .msg {
+    max-width: 92%;
+    padding: 11px 13px;
+    font-size: 0.92rem;
+    border-radius: 16px;
+  }
+
+  .chat-form {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .chat-input {
+    font-size: 16px;
+    min-height: 46px;
+    max-height: 120px;
+    padding: 11px 14px;
+  }
+
+  .chat-send-btn {
+    width: 100%;
+    min-height: 46px;
+  }
+}
