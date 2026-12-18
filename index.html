@@ -142,30 +142,87 @@
   });
 
   const setFotoProfil = (dataUrl) => {
+    if (!dataUrl) {
+      fotoEl.style.backgroundImage = '';
+      fotoEl.classList.remove('has-image');
+      fotoEl.textContent = 'FK';
+      return;
+    }
     fotoEl.textContent = '';
     fotoEl.style.backgroundImage = `url(${dataUrl})`;
     fotoEl.classList.add('has-image');
   };
 
-  const savedFoto = localStorage.getItem('fotoProfil');
-  if (savedFoto) setFotoProfil(savedFoto);
+  const loadServerAvatar = async () => {
+    try {
+      const res = await fetch('/api/avatar', { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && data.avatar) {
+        setFotoProfil(data.avatar);
+      }
+    } catch (_) {}
+  };
+  loadServerAvatar();
+
+  const compressImageToDataUrl = (file, maxSize = 512, quality = 0.85) => new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = reject;
+      img.src = reader.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
 
   ubahFotoBtn.addEventListener('click', () => fotoInput.click());
 
-  fotoInput.addEventListener('change', (e) => {
+  fotoInput.addEventListener('change', async (e) => {
     const file = e.target.files && e.target.files[0];
     if (!file || !file.type.startsWith('image/')) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const result = reader.result;
-      setFotoProfil(result);
-      try {
-        localStorage.setItem('fotoProfil', result);
-      } catch (err) {
-        // Skip persisting if image exceeds localStorage quota
+    let token = sessionStorage.getItem('ownerToken') || '';
+    if (!token) {
+      token = window.prompt('Masukkan token pemilik (PROFILE_ADMIN_TOKEN) untuk menyimpan ke server:') || '';
+      if (!token.trim()) return;
+      sessionStorage.setItem('ownerToken', token.trim());
+    }
+    try {
+      const compressed = await compressImageToDataUrl(file);
+      const res = await fetch('/api/avatar', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-owner-token': token.trim()
+        },
+        body: JSON.stringify({ avatar: compressed })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        if (res.status === 401) sessionStorage.removeItem('ownerToken');
+        window.alert(data.error || `Gagal menyimpan foto (HTTP ${res.status}).`);
+        return;
       }
-    };
-    reader.readAsDataURL(file);
+      setFotoProfil(compressed);
+      if (data.warning) {
+        window.alert(data.warning);
+      }
+    } catch (_) {
+      window.alert('Terjadi kesalahan saat mengunggah foto profil.');
+    } finally {
+      fotoInput.value = '';
+    }
   });
 </script>
 </body>
