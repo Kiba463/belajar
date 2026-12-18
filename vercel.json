@@ -5,22 +5,14 @@
     { "src": "chat.html", "use": "@vercel/static" },
     { "src": "style.css", "use": "@vercel/static" },
     { "src": "chat.css", "use": "@vercel/static" },
-    { "src": "api/*.js", "use": "@vercel/node" }
+    { "src": "api/kiba-chat.js", "use": "@vercel/node" },
+    { "src": "api/health.js", "use": "@vercel/node" }
   ],
   "routes": [
-    { "src": "^/api/(.*)$", "dest": "/api/$1" },
+    { "src": "^/api/kiba-chat/?$", "dest": "/api/kiba-chat.js" },
+    { "src": "^/api/health/?$", "dest": "/api/health.js" },
     { "src": "^/$", "dest": "/index.html" },
     { "src": "^/chat/?$", "dest": "/chat.html" },
-    { "src": "^/(.*)$", "dest": "/$1" }
-  ],
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
-      ]
-    }
+    { "src": "^/(style\\.css|chat\\.css|index\\.html|chat\\.html)$", "dest": "/$1" }
   ]
 }
