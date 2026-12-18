@@ -1,12 +1,1 @@
-﻿{
-  "name": "kiba-bio-backend",
-  "version": "1.0.0",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "start": "node --env-file=.env server.mjs"
-  },
-  "engines": {
-    "node": ">=20.6.0"
-  }
-}
+{"name":"kiba-bio-vercel","version":"1.0.0","private":true,"type":"module","engines":{"node":"22.x"}}
