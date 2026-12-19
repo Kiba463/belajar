@@ -131,3 +131,73 @@ h2 { font-family: var(--font-display); font-size: 40px; font-weight: 600; line-h
 .foto {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), var(--product-shadow);
 }
+/* Micro-interactions for all buttons & interactive cards */
+:is(button, .btn-primary, .btn-secondary, .ubah-foto-btn, .theme-btn, .chat-reset-btn, .chat-send-btn, .social-btn) {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-color 0.2s ease, border-color 0.2s ease, filter 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  will-change: transform;
+}
+
+:is(button, .btn-primary, .btn-secondary, .ubah-foto-btn, .theme-btn, .chat-reset-btn, .chat-send-btn, .social-btn)::after {
+  content: "";
+  position: absolute;
+  left: var(--ripple-x, 50%);
+  top: var(--ripple-y, 50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.42);
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+:is(button, .btn-primary, .btn-secondary, .ubah-foto-btn, .theme-btn, .chat-reset-btn, .chat-send-btn, .social-btn).is-rippling::after {
+  animation: btnRipple 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes btnRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(16);
+    opacity: 0;
+  }
+}
+
+@media (hover: hover) {
+  :is(button, .btn-primary, .btn-secondary, .ubah-foto-btn, .theme-btn, .chat-reset-btn, .chat-send-btn, .social-btn):hover:not(:disabled) {
+    transform: translateY(-1.5px) scale(1.015);
+    filter: brightness(1.04);
+  }
+}
+
+:is(button, .btn-primary, .btn-secondary, .ubah-foto-btn, .theme-btn, .chat-reset-btn, .chat-send-btn, .social-btn):active:not(:disabled),
+:is(button, .btn-primary, .btn-secondary, .ubah-foto-btn, .theme-btn, .chat-reset-btn, .chat-send-btn, .social-btn).is-pressed {
+  transform: translateY(0) scale(0.95);
+  filter: brightness(0.96);
+}
+
+.theme-btn.is-switching {
+  animation: themeSpinPop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes themeSpinPop {
+  0% { transform: scale(0.92) rotate(-8deg); }
+  60% { transform: scale(1.06) rotate(6deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(button, .btn-primary, .btn-secondary, .ubah-foto-btn, .theme-btn, .chat-reset-btn, .chat-send-btn, .social-btn),
+  :is(button, .btn-primary, .btn-secondary, .ubah-foto-btn, .theme-btn, .chat-reset-btn, .chat-send-btn, .social-btn)::after,
+  .theme-btn.is-switching {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
