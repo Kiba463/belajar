@@ -504,4 +504,25 @@ body {
 }
 .msg--assistant {
   background: rgba(255, 255, 255, 0.16) !important;
+}/* Cosmic Photo Background + Scrim */
+body {
+  background-color: #0b0d1a;
+  background-image:
+    linear-gradient(180deg, rgba(10, 12, 26, 0.56) 0%, rgba(16, 15, 36, 0.66) 52%, rgba(8, 10, 20, 0.80) 100%),
+    url("/assets/bg-cosmic.jpg");
+  background-position: center center, center center;
+  background-size: cover, cover;
+  background-repeat: no-repeat, no-repeat;
+  background-attachment: fixed, fixed;
+}
+
+@media (max-width: 833px) {
+  body {
+    background-attachment: scroll, scroll;
+  }
+}
+
+.tile__inner {
+  background: linear-gradient(155deg, rgba(18, 20, 42, 0.62), rgba(10, 12, 26, 0.72));
+  border-color: rgba(255, 255, 255, 0.24);
 }
