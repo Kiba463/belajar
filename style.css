@@ -94,3 +94,40 @@ h2 { font-family: var(--font-display); font-size: 40px; font-weight: 600; line-h
 @media (max-width: 833px) { .meta-strip, .social-actions { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .tile { padding: 48px 18px; } h1 { font-size: 34px; } h2 { font-size: 28px; } .subtitle { font-size: 18px; } .sub-nav__title { font-size: 17px; } }
 @media (max-width: 419px) { h1 { font-size: 28px; } }
+/* Liquid Glass subtle accent over Apple gallery */
+.global-nav {
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+}
+.sub-nav {
+  background: rgba(245, 245, 247, 0.62);
+  backdrop-filter: saturate(200%) blur(28px);
+  -webkit-backdrop-filter: saturate(200%) blur(28px);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.45);
+}
+:root[data-theme="dark"] .sub-nav {
+  background: rgba(39, 39, 41, 0.64);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+}
+.meta-cell, .social-btn, .chat-header-card, .chat-thread, .msg--assistant {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: saturate(185%) blur(20px);
+  -webkit-backdrop-filter: saturate(185%) blur(20px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+:root[data-theme="dark"] .meta-cell,
+:root[data-theme="dark"] .social-btn,
+:root[data-theme="dark"] .chat-header-card,
+:root[data-theme="dark"] .chat-thread,
+:root[data-theme="dark"] .msg--assistant {
+  background: rgba(39, 39, 41, 0.62);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.btn-primary, .chat-send-btn {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 24px rgba(0, 102, 204, 0.24);
+}
+.foto {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), var(--product-shadow);
+}
