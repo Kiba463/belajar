@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KibaAI - Asisten Biografi Fahri Kurniawan</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="chat.css">
+</head>
+<body>
+<header class="global-nav">
+  <div class="global-nav__inner">
+    <a class="brand-mark" href="index.html">kiba.bio</a>
+    <nav class="topbar-nav" aria-label="Navigasi utama">
+      <a href="index.html#tentang">Tentang</a>
+      <a href="index.html#akademik">Akademik</a>
+      <a href="index.html#gaming">Gaming</a>
+      <a class="is-active" href="chat.html" aria-current="page">KibaAI</a>
+    </nav>
+    <button id="theme-toggle" class="theme-btn" type="button">Mode Gelap</button>
+  </div>
+</header>
+<div class="sub-nav">
+  <div class="sub-nav__inner">
+    <span class="sub-nav__title">KibaAI</span>
+    <a class="btn-secondary" href="index.html">Kembali ke Bio</a>
+  </div>
+</div>
+<main class="tile tile--light">
+  <div class="tile__inner">
+    <section class="chat-shell" aria-label="Ruang obrolan KibaAI">
+      <header class="chat-header-card">
+        <div class="chat-identity">
+          <div class="chat-avatar" aria-hidden="true">AI</div>
+          <div>
+            <h1 class="chat-title">KibaAI</h1>
+            <p class="chat-sub">Fokus pada profil, kuliah, dan gaming Fahri Kurniawan (kiba)</p>
+          </div>
+        </div>
+        <div class="chat-controls">
+          <span class="chat-chip" id="offtopic-counter">Di luar konteks: 0</span>
+          <button id="reset-chat" class="chat-reset-btn" type="button">Reset Obrolan</button>
+        </div>
+      </header>
+      <div id="chat-thread" class="chat-thread" role="log" aria-live="polite"></div>
+      <form id="chat-form" class="chat-form">
+        <textarea id="chat-input" class="chat-input" rows="1" maxlength="2000" placeholder="Tanya seputar Fahri" required></textarea>
+        <button id="chat-send" class="chat-send-btn" type="submit">Kirim</button>
+      </form>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>Fahri Kurniawan (kiba) - KibaAI</span>
+    <a class="text-link" href="index.html">Biografi</a>
+  </div>
+</footer>
+<script>
+  const PROXY_ENDPOINT = "/api/kiba-chat";
+  const JOMOK_REPLY = "nanya yang bener mas 😂😹";
+  const GREETING_MESSAGE =
+    "Halo! Selamat datang di KibaAI. Senang banget kamu mampir ke sini—aku siap bantu jawab apa saja seputar Fahri Kurniawan (kiba), mulai dari kuliah Informatika di UNU Yogyakarta, eksperimen Linux & Python, cerita OSIS/Multimedia, sampai game yang lagi dia mainkan—dan kalau kamu nanya topik lain, aku juga bakal coba jawab sebisanya.";
+
+  const SYSTEM_PROMPT = `Kamu adalah KibaAI, asisten pada situs biografi Fahri Kurniawan (handle: kiba).
+Fakta terverifikasi tentang Fahri Kurniawan:
+- Nama: Fahri Kurniawan, dikenal sebagai kiba / kiba404_, domisili di Sleman, Yogyakarta.
+- Pendidikan: Mahasiswa Teknik Informatika angkatan 2026 di Universitas Nahdlatul Ulama (UNU) Yogyakarta.
+- Fokus teknis: Arsitektur sistem operasi, otomasi alur kerja, efisiensi perangkat lunak, kustomisasi Linux (Arch Linux & CachyOS), serta utilitas/asisten AI berbasis Python.
+- Kepemimpinan SMA: 3 tahun sebagai Koordinator OSIS bidang TIK dan Ketua Klub Multimedia.
+- Gaming: Action RPG & high-difficulty runs (Where Winds Meet, Monster Hunter: World, Elden Ring, The Witcher 3 Death March), serta FPS/kompetitif (Apex Legends, PUBG: BATTLEGROUNDS, Valorant, The Finals), plus manual tuning grafis & frame pacing.
+- Sosial: Instagram @kiba404_ dan Steam (gtpk-qwnc).
+
+Aturan perilaku:
+1. Prioritaskan jawaban seputar diri Fahri Kurniawan secara hangat, jelas, dan akurat dalam bahasa Indonesia.
+2. Jika pertanyaan berada di luar konteks biografi Fahri Kurniawan, jangan menolak atau membatasi—jawab saja sebisanya dengan bahasa yang wajar dan membantu.
+3. Jika pengguna melontarkan candaan jomok, lelucon homo, atau bait/sindiran berbau jomok, balas tepat dengan: "${JOMOK_REPLY}".`;
+
+  const toggleBtn = document.getElementById("theme-toggle");
+  const root = document.documentElement;
+  const syncThemeLabel = () => {
+    if (!toggleBtn) return;
+    const isDark = root.getAttribute("data-theme") === "dark";
+    toggleBtn.textContent = isDark ? "Gradasi Gelap" : "Mode Terang";
+  };
+  const savedTheme = localStorage.getItem("theme");
+  if (savedTheme) root.setAttribute("data-theme", savedTheme);
+  syncThemeLabel();
+
+  toggleBtn.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+    syncThemeLabel();
+  });
+
+  const threadEl = document.getElementById("chat-thread");
+  const formEl = document.getElementById("chat-form");
+  const inputEl = document.getElementById("chat-input");
+  const sendBtn = document.getElementById("chat-send");
+  const resetBtn = document.getElementById("reset-chat");
+  const counterEl = document.getElementById("offtopic-counter");
+
+  const BIO_KEYWORDS = [
+    "fahri", "kiba", "kiba404", "unu", "jogja", "yogyakarta", "sleman",
+    "informatika", "kuliah", "kampus", "angkatan", "linux", "arch", "cachyos",
+    "python", "osis", "multimedia", "sma", "game", "gaming", "steam",
+    "instagram", "ig", "monster hunter", "elden ring", "witcher", "where winds meet",
+    "apex", "pubg", "valorant", "finals", "fps", "rpg", "biografi", "profil", "bio"
+  ];
+
+  const JOMOK_PATTERNS = [
+    /\bjomok\b/i,
+    /\bhomo\b/i,
+    /\bgay\b/i,
+    /\blesbi\b/i,
+    /\bqc\b/i,
+    /\bcolmek\b/i,
+    /\bngocok\b/i,
+    /\bnyepong\b/i,
+    /\bfemboy\b/i,
+    /\btwink\b/i,
+    /\bmas\s*ambas\b/i,
+    /\bironi\s*homo\b/i,
+    /\bjokes\s*homo\b/i,
+    /\bbokong\b/i,
+    /\bpantat\b/i,
+    /\bmemek\b/i,
+    /\bkontol\b/i,
+    /\bpepek\b/i,
+    /\bsepong\b/i,
+    /\bsange\b/i,
+    /\bcrott?\b/i
+  ];
+
+  let offTopicCount = 0;
+  let conversationHistory = [];
+
+  const updateCounter = () => {
+    if (!counterEl) return;
+    counterEl.textContent = "Di luar konteks: " + offTopicCount;
+  };
+
+  const appendMessage = (role, text, isError = false) => {
+    const div = document.createElement("div");
+    div.className = "msg msg--" + role + (isError ? " msg--error" : "");
+    div.textContent = text;
+    threadEl.appendChild(div);
+    threadEl.scrollTop = threadEl.scrollHeight;
+    return div;
+  };
+
+  const isOnTopic = (text) => {
+    const lower = text.toLowerCase();
+    return BIO_KEYWORDS.some((kw) => lower.includes(kw));
+  };
+
+  const isJomokOrHomoJoke = (text) => {
+    return JOMOK_PATTERNS.some((rx) => rx.test(text));
+  };
+
+  const initChat = () => {
+    threadEl.innerHTML = "";
+    offTopicCount = 0;
+    conversationHistory = [];
+    updateCounter();
+    appendMessage("assistant", GREETING_MESSAGE);
+  };
+
+  resetBtn.addEventListener("click", initChat);
+
+  inputEl.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      formEl.requestSubmit();
+    }
+  });
+
+  formEl.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const userText = inputEl.value.trim();
+    if (!userText) return;
+
+    appendMessage("user", userText);
+    inputEl.value = "";
+
+    const onTopic = isOnTopic(userText);
+    if (!onTopic) {
+      offTopicCount += 1;
+      updateCounter();
+    }
+
+    if (isJomokOrHomoJoke(userText)) {
+      appendMessage("assistant", JOMOK_REPLY);
+      conversationHistory.push(
+        { role: "user", content: userText },
+        { role: "assistant", content: JOMOK_REPLY }
+      );
+      return;
+    }
+
+    const contextDirective = onTopic
+      ? "Pertanyaan ini terkait Fahri Kurniawan. Jawab dengan hangat dan akurat."
+      : "Pertanyaan ini di luar konteks biografi Fahri Kurniawan. Jawab sebisanya dengan jelas dan membantu.";
+
+    conversationHistory.push({ role: "user", content: userText });
+
+    sendBtn.disabled = true;
+    const pendingEl = appendMessage("assistant", "KibaAI sedang mengetik...");
+
+    try {
+      const res = await fetch(PROXY_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          messages: [
+            { role: "system", content: SYSTEM_PROMPT + "\n" + contextDirective },
+            ...conversationHistory.slice(-10)
+          ]
+        })
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data?.error || ("HTTP " + res.status));
+      }
+
+      const reply = data?.reply || "Maaf, respons kosong diterima dari KibaAI.";
+      pendingEl.textContent = reply;
+      conversationHistory.push({ role: "assistant", content: reply });
+    } catch (err) {
+      pendingEl.textContent = "Gagal terhubung ke KibaAI: " + err.message;
+      pendingEl.classList.add("msg--error");
+    } finally {
+      sendBtn.disabled = false;
+      inputEl.focus();
+    }
+  });
+
+  initChat();
+</script>
+</body>
+</html>

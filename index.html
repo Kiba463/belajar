@@ -8,6 +8,12 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="kiba-preloader" role="status" aria-live="polite" aria-label="Memuat halaman">
+  <div class="preloader-box">
+    <div class="orbit-loader" aria-hidden="true"></div>
+    <span class="preloader-label">Memuat Kiba.Bio</span>
+  </div>
+</div>
 <header class="global-nav">
   <div class="global-nav__inner">
     <a class="brand-mark" href="#top">kiba.bio</a>
@@ -27,8 +33,7 @@
   </div>
 </div>
 <main id="top">
-  <section class="tile tile--light hero">
-    <div class="tile__inner">
+  <section class="tile tile--light hero"><div class="deck-3d-stage"><div class="tile__inner deck-3d-card">
       <div class="foto-wrapper">
         <div class="foto" id="foto-profil" aria-label="Foto profil">FK</div>
         <input type="file" id="foto-input" accept="image/*" hidden>
@@ -51,8 +56,18 @@
           <span class="hud-card__value">Arch / CachyOS · Python · AI</span>
         </div>
       </div>
+      <canvas id="deck-orb-canvas" class="deck-orb-canvas" aria-hidden="true"></canvas>
+      <div class="deck-switcher" aria-label="Pintasan bagian">
+        <a class="deck-pill is-active" href="#top">Hero 3D</a>
+        <a class="deck-pill" href="#tentang">Tentang</a>
+        <a class="deck-pill" href="#akademik">Akademik</a>
+        <a class="deck-pill" href="#gaming">Gaming</a>
+        <a class="deck-pill" href="#tautan">Tautan</a>
+        <a class="deck-pill" href="chat.html">KibaAI</a>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
   <section class="tile tile--parchment" id="tentang">
     <div class="tile__inner">
       <h2>Tentang Saya</h2>

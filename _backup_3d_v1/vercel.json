@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "index.html", "use": "@vercel/static" },
+    { "src": "chat.html", "use": "@vercel/static" },
+    { "src": "style.css", "use": "@vercel/static" },
+    { "src": "chat.css", "use": "@vercel/static" },
+    { "src": "assets/**", "use": "@vercel/static" },
+    { "src": "api/kiba-chat.js", "use": "@vercel/node" },
+    { "src": "api/health.js", "use": "@vercel/node" },
+    { "src": "api/avatar.js", "use": "@vercel/node" }
+  ],
+  "routes": [
+    { "src": "^/api/kiba-chat/?$", "dest": "/api/kiba-chat.js" },
+    { "src": "^/api/health/?$", "dest": "/api/health.js" },
+    { "src": "^/api/avatar/?$", "dest": "/api/avatar.js" },
+    { "src": "^/$", "dest": "/index.html" },
+    { "src": "^/chat/?$", "dest": "/chat.html" },
+    { "src": "^/(style\\.css|chat\\.css|index\\.html|chat\\.html)$", "dest": "/$1" },
+    { "src": "^/assets/(.+)$", "dest": "/assets/$1" }
+  ]
+}

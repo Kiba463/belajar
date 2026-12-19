@@ -624,4 +624,142 @@ main.tile {
     border-color: rgba(255, 255, 255, 0.34);
     transform: translateY(-0.5px);
   }
+}/* 3D Interactive Deck + Lightweight Preloader */
+#kiba-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 35%, rgba(44, 30, 82, 0.96), rgba(8, 10, 20, 0.99));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
+}
+#kiba-preloader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.preloader-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 26px 32px;
+  border-radius: 24px;
+  background: rgba(16, 18, 38, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 20px 50px rgba(4, 6, 16, 0.55);
+}
+.orbit-loader {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 0 24px rgba(147, 197, 253, 0.22);
+  animation: orbitSpin 1.4s linear infinite;
+}
+.orbit-loader::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  border-radius: 50%;
+  background: #93c5fd;
+  box-shadow: 0 0 12px #93c5fd;
+}
+.preloader-label {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(244, 246, 255, 0.88);
+}
+@keyframes orbitSpin {
+  to { transform: rotate(360deg); }
+}
+
+.deck-3d-stage {
+  perspective: 1400px;
+  max-width: 1020px;
+  margin: 0 auto;
+}
+.deck-3d-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.deck-3d-card.is-dragging {
+  transition: none;
+  cursor: grabbing;
+}
+.deck-3d-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-size: 12.5px;
+  color: rgba(226, 232, 255, 0.78);
+}
+.deck-3d-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background: rgba(11, 13, 20, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.deck-orb-canvas {
+  width: 100%;
+  max-width: 340px;
+  height: 112px;
+  margin: 18px auto 6px;
+  display: block;
+  border-radius: 9999px;
+  opacity: 0.92;
+  pointer-events: none;
+}
+.deck-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+.deck-pill {
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(14, 16, 34, 0.54);
+  color: rgba(244, 246, 255, 0.9);
+  font-size: 13px;
+  cursor: pointer;
+}
+.deck-pill.is-active,
+.deck-pill:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(147, 197, 253, 0.65);
+  color: #ffffff;
+}
+
+@media (max-width: 833px) {
+  .deck-3d-stage { perspective: none; }
+  .deck-3d-card { transform: none !important; }
+  .deck-orb-canvas { height: 84px; max-width: 280px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #kiba-preloader { transition: none; }
+  .orbit-loader { animation: none; }
+  .deck-3d-card { transform: none !important; transition: none; }
 }
