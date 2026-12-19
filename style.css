@@ -581,4 +581,25 @@ body {
 
 .social-btn__handle {
   color: #93c5fd !important;
+}/* Sticky-bottom Footer Layout */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+main.tile {
+  justify-content: center;
+}
+
+.site-footer {
+  margin-top: auto;
+  flex-shrink: 0;
+  width: 100%;
 }
