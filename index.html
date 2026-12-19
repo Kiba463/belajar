@@ -5,12 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fahri Kurniawan (kiba) - Biografi &amp; Catatan Teknis</title>
 <meta name="description" content="Biografi Fahri Kurniawan (kiba), mahasiswa Informatika UNU Yogyakarta.">
+<script>
+  document.documentElement.classList.add('js');
+  try { if (!sessionStorage.getItem('gate-ok')) document.documentElement.classList.add('gate-pending'); } catch (e) {}
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script src="fx.js" defer></script>
+<script src="bgm.js" defer></script>
 </head>
 <body>
 <header class="global-nav">
   <div class="global-nav__inner">
-    <a class="brand-mark" href="#top">kiba.bio</a>
+    <a class="brand-mark" href="#top"><span class="slashes" aria-hidden="true"><i></i><i></i></span>kiba.bio</a>
     <nav class="topbar-nav" aria-label="Navigasi bagian">
       <a href="#tentang">Tentang</a>
       <a href="#akademik">Akademik</a>
@@ -18,79 +28,166 @@
       <a href="#tautan">Tautan</a>
       <a href="chat.html">KibaAI</a>
     </nav>
-    <button id="theme-toggle" class="theme-btn" type="button">Mode Gelap</button>
+    <div class="nav-right">
+      <span class="nav-count" id="nav-count" aria-hidden="true">01 / 05</span>
+      <button id="theme-toggle" class="theme-btn" type="button">Mode Gelap</button>
+    </div>
+    <span class="nav-progress" aria-hidden="true"></span>
   </div>
 </header>
-<div class="sub-nav">
-  <div class="sub-nav__inner">
-    <span class="sub-nav__title">Fahri Kurniawan</span>
-  </div>
-</div>
 <main id="top">
-  <section class="tile tile--light hero">
-    <div class="tile__inner">
-      <div class="foto-wrapper">
-        <div class="foto" id="foto-profil" aria-label="Foto profil">FK</div>
-        <input type="file" id="foto-input" accept="image/*" hidden>
-        <button id="ubah-foto-btn" class="ubah-foto-btn" type="button" hidden>Ubah Foto</button>
+  <section class="hero" id="beranda" data-section>
+    <div class="hero-head">
+      <div class="hero-badge tilt" data-tilt="22" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path d="M24 5 6 14.5v19L24 43l18-9.5v-19z"/><path d="M6 14.5 24 24l18-9.5M24 24v19"/></svg>
       </div>
-            <div class="hero-kicker">Kiba.Bio · Cosmic Glass</div>
-      <h1>Fahri Kurniawan</h1>
-      <p class="subtitle">kiba - Mahasiswa Informatika, perakit sistem &amp; pemburu frame rate stabil</p>
-      <div class="cta-row">
-        <a class="btn-primary" href="chat.html">Buka KibaAI &#8599;</a>
-        <a class="btn-secondary" href="#tentang">Profil Lengkap</a>
-      </div>
-      <div class="hero-hud-grid">
-        <div class="hud-card">
-          <span class="hud-card__label">Domisili &amp; Kampus</span>
-          <span class="hud-card__value">Sleman · UNU Yogyakarta</span>
+      <h1>Fahri <em>Kurniawan</em></h1>
+      <p class="hero-desc" lang="fr">Le c&oelig;ur a ses raisons que la raison ne conna&icirc;t point.</p>
+    </div>
+
+    <div class="stage">
+      <div class="device">
+        <div class="screen">
+          <svg class="mountains" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="mtA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3f20"/><stop offset="1" stop-color="#1a0c07"/></linearGradient>
+              <linearGradient id="mtB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8683a"/><stop offset="1" stop-color="#2a140b"/></linearGradient>
+            </defs>
+            <path fill="url(#mtA)" opacity="0.8" d="M0 200V120l70-34 60 26 80-52 70 44 90-38 80 52 100-66 90 54 70-30 100 62 80-46 90 40 20-8V200z"/>
+            <path fill="url(#mtB)" d="M0 200V150l50-18 70 28 60-34 90 36 70-30 100 40 80-44 90 42 70-26 90 34 80-30 100 36 50-14V200z"/>
+          </svg>
+
+          <div class="screen-nav">
+            <a class="screen-brand" href="#top">kiba<span>.</span></a>
+            <nav class="screen-links" aria-label="Pintasan">
+              <a href="#tentang">Tentang</a>
+              <a href="#akademik">Akademik</a>
+              <a href="#gaming">Gaming</a>
+              <a href="#tautan">Tautan</a>
+            </nav>
+            <a class="btn-primary" href="chat.html">KibaAI &#8599;</a>
+          </div>
+
+          <div class="screen-body">
+            <div class="screen-copy">
+              <div class="foto-wrapper">
+                <div class="foto" id="foto-profil" aria-label="Foto profil">FK</div>
+                <input type="file" id="foto-input" accept="image/*" hidden>
+                <button id="ubah-foto-btn" class="ubah-foto-btn" type="button" hidden>Ubah Foto</button>
+              </div>
+              <div class="hero-kicker">Kiba.Bio &middot; Orbit Edition</div>
+              <div class="screen-title">Biografi &amp; <em>Catatan Teknis</em></div>
+              <p class="subtitle">kiba - Mahasiswa Informatika, perakit sistem &amp; pemburu frame rate stabil</p>
+              <div class="cta-row">
+                <a class="btn-primary" href="chat.html">Buka KibaAI &#8599;</a>
+                <a class="btn-secondary" href="#tentang"><span class="play-dot" aria-hidden="true"></span>Profil Lengkap</a>
+              </div>
+              <div class="hero-hud-grid">
+                <div class="hud-card">
+                  <span class="hud-card__label">Domisili &amp; Kampus</span>
+                  <span class="hud-card__value">Sleman &middot; UNU Yogyakarta</span>
+                </div>
+                <div class="hud-card">
+                  <span class="hud-card__label">Fokus Sistem</span>
+                  <span class="hud-card__value">Arch / CachyOS &middot; Python &middot; AI</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="orbit" id="orbit">
+              <div class="layer layer--back" style="--depth:-26" aria-hidden="true">
+                <span class="rock" style="--s:46px;--d:8s;left:6%;top:12%"></span>
+              </div>
+              <div class="layer layer--main" style="--depth:12">
+                <span class="ring ring--back"></span>
+                <div class="planet" data-drag data-speed="16" role="img" aria-label="Planet 3D interaktif, seret untuk memutar">
+                  <span class="planet__tex"></span>
+                </div>
+                <span class="ring ring--front"></span>
+              </div>
+              <div class="layer layer--front" style="--depth:-42" aria-hidden="true">
+                <span class="rock" style="--s:104px;--d:10s;left:60%;top:68%"></span>
+                <span class="rock" style="--s:26px;--d:6s;left:80%;top:12%"></span>
+                <span class="rock" style="--s:18px;--d:7s;left:14%;top:78%"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="screen-foot">
+            <div class="thumbs">
+              <a class="thumb" href="#tentang" title="Tentang"><span class="thumb__planet"></span><span class="sr-only">Tentang</span></a>
+              <a class="thumb" href="#akademik" title="Akademik"><span class="thumb__planet"></span><span class="sr-only">Akademik</span></a>
+              <a class="thumb" href="#gaming" title="Gaming"><span class="thumb__planet"></span><span class="sr-only">Gaming</span></a>
+            </div>
+            <div class="drag-hint"><span class="mouse" aria-hidden="true"></span>Seret planet untuk menjelajah</div>
+          </div>
         </div>
-        <div class="hud-card">
-          <span class="hud-card__label">Fokus Sistem</span>
-          <span class="hud-card__value">Arch / CachyOS · Python · AI</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tentang" data-section>
+    <div class="section-head reveal"><span class="section-num">01</span><h2>Tentang <em>Saya</em></h2></div>
+    <div class="panel-light reveal" data-delay="0.08">
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>Saya Fahri Kurniawan (<strong>kiba</strong>), mahasiswa Teknik Informatika angkatan 2026 di Universitas Nahdlatul Ulama (UNU) Yogyakarta yang berdomisili di Sleman, Yogyakarta.</p>
+          <p class="copy-gap">Fokus teknis saya berada pada arsitektur sistem operasi, otomasi alur kerja, dan efisiensi perangkat lunak. Dalam praktik harian, saya mengelola lingkungan Linux (Arch Linux dan CachyOS), membangun utilitas serta asisten AI berbasis Python, dan merapikan integrasi penyimpanan lintas sistem agar tetap andal.</p>
+          <p class="copy-gap">Pengalaman tiga tahun sebagai Koordinator OSIS bidang TIK sekaligus Ketua Klub Multimedia di jenjang SMA membentuk cara kerja yang terstruktur.</p>
+        </div>
+        <div class="orbit orbit--mini" aria-hidden="true">
+          <div class="layer layer--main" style="--depth:10">
+            <span class="ring ring--back"></span>
+            <div class="planet" data-speed="9"><span class="planet__tex"></span></div>
+            <span class="ring ring--front"></span>
+          </div>
+          <div class="layer layer--front" style="--depth:-30">
+            <span class="rock" style="--s:30px;--d:7s;left:74%;top:70%"></span>
+          </div>
         </div>
       </div>
     </div>
   </section>
-  <section class="tile tile--parchment" id="tentang">
-    <div class="tile__inner">
-      <h2>Tentang Saya</h2>
-      <p>Saya Fahri Kurniawan (<strong>kiba</strong>), mahasiswa Teknik Informatika angkatan 2026 di Universitas Nahdlatul Ulama (UNU) Yogyakarta yang berdomisili di Sleman, Yogyakarta.</p>
-      <p class="copy-gap">Fokus teknis saya berada pada arsitektur sistem operasi, otomasi alur kerja, dan efisiensi perangkat lunak. Dalam praktik harian, saya mengelola lingkungan Linux (Arch Linux dan CachyOS), membangun utilitas serta asisten AI berbasis Python, dan merapikan integrasi penyimpanan lintas sistem agar tetap andal.</p>
-      <p class="copy-gap">Pengalaman tiga tahun sebagai Koordinator OSIS bidang TIK sekaligus Ketua Klub Multimedia di jenjang SMA membentuk cara kerja yang terstruktur.</p>
-    </div>
+
+  <section class="section" id="akademik" data-section>
+    <div class="section-head reveal"><span class="section-num">02</span><h2>Jejak <em>Akademik</em></h2></div>
+    <dl class="meta-strip">
+      <div class="meta-cell tilt reveal" data-delay="0"><dt>Kampus</dt><dd>UNU Yogyakarta</dd></div>
+      <div class="meta-cell tilt reveal" data-delay="0.1"><dt>Program Studi</dt><dd>Teknik Informatika</dd></div>
+      <div class="meta-cell tilt reveal" data-delay="0.2"><dt>Angkatan</dt><dd>2026</dd></div>
+    </dl>
   </section>
-  <section class="tile tile--light" id="akademik">
-    <div class="tile__inner">
-      <h2>Jejak Akademik</h2>
-      <dl class="meta-strip">
-        <div class="meta-cell"><dt>Kampus</dt><dd>UNU Yogyakarta</dd></div>
-        <div class="meta-cell"><dt>Program Studi</dt><dd>Teknik Informatika</dd></div>
-        <div class="meta-cell"><dt>Angkatan</dt><dd>2026</dd></div>
-      </dl>
-    </div>
-  </section>
-  <section class="tile tile--dark" id="gaming">
-    <div class="tile__inner">
-      <h2>Ruang Uji: Gaming</h2>
-      <p>Di ranah Action RPG serta high-difficulty runs - seperti Where Winds Meet, Monster Hunter: World, Elden Ring, dan The Witcher 3 di Death March - serta FPS/kompetitif seperti Apex Legends, PUBG: BATTLEGROUNDS, Valorant, dan The Finals, fokus saya ada pada konsistensi frame pacing.</p>
-      <div class="tags">
-        <span class="tag">PC Gaming</span><span class="tag">Action RPG</span><span class="tag">FPS &amp; Tactical</span><span class="tag">Performance Tuning</span>
+
+  <section class="section" id="gaming" data-section>
+    <div class="section-head reveal"><span class="section-num">03</span><h2>Ruang Uji: <em>Gaming</em></h2></div>
+    <div class="gaming-panel reveal" data-delay="0.08">
+      <div class="orbit orbit--bleed" aria-hidden="true">
+        <div class="layer layer--main" style="--depth:8">
+          <span class="ring ring--back"></span>
+          <div class="planet" data-speed="12"><span class="planet__tex"></span></div>
+          <span class="ring ring--front"></span>
+        </div>
+      </div>
+      <div class="gaming-copy">
+        <p>Di ranah Action RPG serta high-difficulty runs - seperti Where Winds Meet, Monster Hunter: World, Elden Ring, dan The Witcher 3 di Death March - serta FPS/kompetitif seperti Apex Legends, PUBG: BATTLEGROUNDS, Valorant, dan The Finals, fokus saya ada pada konsistensi frame pacing.</p>
+        <div class="tags">
+          <span class="tag">PC Gaming</span><span class="tag">Action RPG</span><span class="tag">FPS &amp; Tactical</span><span class="tag">Performance Tuning</span>
+        </div>
       </div>
     </div>
   </section>
-  <section class="tile tile--parchment" id="tautan">
-    <div class="tile__inner">
-      <h2>Tautan Profil</h2>
-      <div class="social-actions">
-        <a class="social-btn" href="https://www.instagram.com/kiba404_/" target="_blank" rel="noopener noreferrer">
-          <span class="social-btn__label">Instagram</span><span class="social-btn__handle">@kiba404_</span>
-        </a>
-        <a class="social-btn" href="https://s.team/p/gtpk-qwnc/QFFWNBPF" target="_blank" rel="noopener noreferrer">
-          <span class="social-btn__label">Profil Steam</span><span class="social-btn__handle">gtpk-qwnc</span>
-        </a>
-      </div>
+
+  <section class="section" id="tautan" data-section>
+    <div class="section-head reveal"><span class="section-num">04</span><h2>Tautan <em>Profil</em></h2></div>
+    <div class="social-actions">
+      <a class="social-btn tilt reveal" data-tilt="8" data-delay="0" href="https://www.instagram.com/kiba404_/" target="_blank" rel="noopener noreferrer">
+        <span class="social-btn__arrow" aria-hidden="true">&#8599;</span>
+        <span class="social-btn__label">Instagram</span><span class="social-btn__handle">@kiba404_</span>
+      </a>
+      <a class="social-btn tilt reveal" data-tilt="8" data-delay="0.1" href="https://s.team/p/gtpk-qwnc/QFFWNBPF" target="_blank" rel="noopener noreferrer">
+        <span class="social-btn__arrow" aria-hidden="true">&#8599;</span>
+        <span class="social-btn__label">Profil Steam</span><span class="social-btn__handle">gtpk-qwnc</span>
+      </a>
     </div>
   </section>
 </main>
@@ -103,13 +200,18 @@
 <script>
   const toggleBtn = document.getElementById('theme-toggle');
   const root = document.documentElement;
+  const syncThemeLabel = () => {
+    toggleBtn.textContent = root.getAttribute('data-theme') === 'dark' ? 'Mode Terang' : 'Mode Gelap';
+  };
   const saved = localStorage.getItem('theme');
   if (saved) root.setAttribute('data-theme', saved);
+  syncThemeLabel();
 
   toggleBtn.addEventListener('click', () => {
-    const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     localStorage.setItem('theme', next);
+    syncThemeLabel();
   });
 
   const fotoEl = document.getElementById('foto-profil');

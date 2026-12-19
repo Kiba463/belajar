@@ -4,13 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KibaAI - Asisten Biografi Fahri Kurniawan</title>
+<script>
+  document.documentElement.classList.add('js');
+  try { if (!sessionStorage.getItem('gate-ok')) document.documentElement.classList.add('gate-pending'); } catch (e) {}
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="chat.css">
+<script src="fx.js" defer></script>
+<script src="bgm.js" defer></script>
 </head>
 <body>
 <header class="global-nav">
   <div class="global-nav__inner">
-    <a class="brand-mark" href="index.html">kiba.bio</a>
+    <a class="brand-mark" href="index.html"><span class="slashes" aria-hidden="true"><i></i><i></i></span>kiba.bio</a>
     <nav class="topbar-nav" aria-label="Navigasi utama">
       <a href="index.html#tentang">Tentang</a>
       <a href="index.html#akademik">Akademik</a>
@@ -81,7 +91,7 @@ Aturan perilaku:
   const syncThemeLabel = () => {
     if (!toggleBtn) return;
     const isDark = root.getAttribute("data-theme") === "dark";
-    toggleBtn.textContent = isDark ? "Gradasi Gelap" : "Mode Terang";
+    toggleBtn.textContent = isDark ? "Mode Terang" : "Mode Gelap";
   };
   const savedTheme = localStorage.getItem("theme");
   if (savedTheme) root.setAttribute("data-theme", savedTheme);
