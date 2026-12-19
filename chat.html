@@ -3,62 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>KibaAI — Asisten Biografi Fahri Kurniawan</title>
-<meta name="description" content="Chatbot KibaAI untuk menjawab pertanyaan seputar biografi, kuliah, dan gaming Fahri Kurniawan (kiba).">
+<title>KibaAI - Asisten Biografi Fahri Kurniawan</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="chat.css">
 </head>
 <body>
-<div class="bg-glow" aria-hidden="true"></div>
-<main class="glass-frame">
-  <header class="topbar">
-    <a class="brand-mark" href="index.html">
-      <span class="brand-dot" aria-hidden="true"></span>
-      <span>kiba.bio</span>
-    </a>
-    <nav class="topbar-nav" aria-label="Navigasi bagian">
+<header class="global-nav">
+  <div class="global-nav__inner">
+    <a class="brand-mark" href="index.html">kiba.bio</a>
+    <nav class="topbar-nav" aria-label="Navigasi utama">
       <a href="index.html#tentang">Tentang</a>
       <a href="index.html#akademik">Akademik</a>
       <a href="index.html#gaming">Gaming</a>
-      <a class="nav-pill-cta is-active" href="chat.html" aria-current="page">KibaAI</a>
+      <a class="is-active" href="chat.html" aria-current="page">KibaAI</a>
     </nav>
-    <button id="theme-toggle" class="theme-btn" type="button" aria-label="Ganti tema">☀️ / 🌙</button>
-  </header>
-
-  <section class="chat-shell" aria-label="Ruang obrolan KibaAI">
-    <div class="chat-header-card">
-      <div class="chat-identity">
-        <div class="chat-avatar" aria-hidden="true">AI</div>
-        <div>
-          <h1 class="chat-title">KibaAI</h1>
-          <p class="chat-sub">Fokus pada profil, kuliah, dan gaming Fahri Kurniawan (kiba)</p>
+    <button id="theme-toggle" class="theme-btn" type="button">Mode Gelap</button>
+  </div>
+</header>
+<div class="sub-nav">
+  <div class="sub-nav__inner">
+    <span class="sub-nav__title">KibaAI</span>
+    <a class="btn-secondary" href="index.html">Kembali ke Bio</a>
+  </div>
+</div>
+<main class="tile tile--light">
+  <div class="tile__inner">
+    <section class="chat-shell" aria-label="Ruang obrolan KibaAI">
+      <header class="chat-header-card">
+        <div class="chat-identity">
+          <div class="chat-avatar" aria-hidden="true">AI</div>
+          <div>
+            <h1 class="chat-title">KibaAI</h1>
+            <p class="chat-sub">Fokus pada profil, kuliah, dan gaming Fahri Kurniawan (kiba)</p>
+          </div>
         </div>
-      </div>
-      <div class="chat-controls">
-        <span class="chat-chip" id="offtopic-counter">Di luar konteks: 0</span>
-        <button class="chat-reset-btn" id="reset-chat" type="button">Reset Obrolan</button>
-      </div>
-    </div>
-
-    <div class="chat-thread" id="chat-thread" role="log" aria-live="polite"></div>
-
-    <form class="chat-form" id="chat-form">
-      <textarea
-        class="chat-input"
-        id="chat-input"
-        rows="1"
-        placeholder="Tanya seputar Fahri"
-        required
-      ></textarea>
-      <button class="chat-send-btn" id="chat-send" type="submit">Kirim</button>
-    </form>
-
-    
-  </section>
-
-  <footer>Fahri Kurniawan (kiba) · KibaAI</footer>
+        <div class="chat-controls">
+          <span class="chat-chip" id="offtopic-counter">Di luar konteks: 0</span>
+          <button id="reset-chat" class="chat-reset-btn" type="button">Reset Obrolan</button>
+        </div>
+      </header>
+      <div id="chat-thread" class="chat-thread" role="log" aria-live="polite"></div>
+      <form id="chat-form" class="chat-form">
+        <textarea id="chat-input" class="chat-input" rows="1" maxlength="2000" placeholder="Tanya seputar Fahri" required></textarea>
+        <button id="chat-send" class="chat-send-btn" type="submit">Kirim</button>
+      </form>
+    </section>
+  </div>
 </main>
-
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>Fahri Kurniawan (kiba) - KibaAI</span>
+    <a class="text-link" href="index.html">Biografi</a>
+  </div>
+</footer>
 <script>
   const PROXY_ENDPOINT = "/api/kiba-chat";
   const JOMOK_REPLY = "nanya yang bener mas 😂😹";
