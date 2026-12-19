@@ -61,11 +61,11 @@
 
 <script>
   const PROXY_ENDPOINT = "/api/kiba-chat";
-  const OFFTODAY_TEMPLATE = "cari aja sendiri di google jangan tanya disini";
+  const JOMOK_REPLY = "nanya yang bener mas 😂😹";
   const GREETING_MESSAGE =
-    "Halo! Selamat datang di KibaAI. Senang banget kamu mampir ke sini—aku siap bantu jawab apa saja seputar Fahri Kurniawan (kiba), mulai dari kuliah Informatika di UNU Yogyakarta, eksperimen Linux & Python, cerita OSIS/Multimedia, sampai game yang lagi dia mainkan. Ada yang ingin kamu tanyakan?";
+    "Halo! Selamat datang di KibaAI. Senang banget kamu mampir ke sini—aku siap bantu jawab apa saja seputar Fahri Kurniawan (kiba), mulai dari kuliah Informatika di UNU Yogyakarta, eksperimen Linux & Python, cerita OSIS/Multimedia, sampai game yang lagi dia mainkan—dan kalau kamu nanya topik lain, aku juga bakal coba jawab sebisanya.";
 
-  const SYSTEM_PROMPT = `Kamu adalah KibaAI, asisten resmi pada situs biografi Fahri Kurniawan (handle: kiba).
+  const SYSTEM_PROMPT = `Kamu adalah KibaAI, asisten pada situs biografi Fahri Kurniawan (handle: kiba).
 Fakta terverifikasi tentang Fahri Kurniawan:
 - Nama: Fahri Kurniawan, dikenal sebagai kiba / kiba404_, domisili di Sleman, Yogyakarta.
 - Pendidikan: Mahasiswa Teknik Informatika angkatan 2026 di Universitas Nahdlatul Ulama (UNU) Yogyakarta.
@@ -76,8 +76,8 @@ Fakta terverifikasi tentang Fahri Kurniawan:
 
 Aturan perilaku:
 1. Prioritaskan jawaban seputar diri Fahri Kurniawan secara hangat, jelas, dan akurat dalam bahasa Indonesia.
-2. Jika pertanyaan berada di luar konteks diri Fahri Kurniawan, jawab seperlunya saja (singkat, padat, tanpa bertele-tele).
-3. Jika jumlah pertanyaan di luar konteks sudah mencapai atau melebihi ambang eskalasi, gunakan tepat kalimat: "${OFFTODAY_TEMPLATE}".`;
+2. Jika pertanyaan berada di luar konteks biografi Fahri Kurniawan, jangan menolak atau membatasi—jawab saja sebisanya dengan bahasa yang wajar dan membantu.
+3. Jika pengguna melontarkan candaan jomok, lelucon homo, atau bait/sindiran berbau jomok, balas tepat dengan: "${JOMOK_REPLY}".`;
 
   const toggleBtn = document.getElementById("theme-toggle");
   const root = document.documentElement;
@@ -105,10 +105,35 @@ Aturan perilaku:
     "apex", "pubg", "valorant", "finals", "fps", "rpg", "biografi", "profil", "bio"
   ];
 
+  const JOMOK_PATTERNS = [
+    /\bjomok\b/i,
+    /\bhomo\b/i,
+    /\bgay\b/i,
+    /\blesbi\b/i,
+    /\bqc\b/i,
+    /\bcolmek\b/i,
+    /\bngocok\b/i,
+    /\bnyepong\b/i,
+    /\bfemboy\b/i,
+    /\btwink\b/i,
+    /\bmas\s*ambas\b/i,
+    /\bironi\s*homo\b/i,
+    /\bjokes\s*homo\b/i,
+    /\bbokong\b/i,
+    /\bpantat\b/i,
+    /\bmemek\b/i,
+    /\bkontol\b/i,
+    /\bpepek\b/i,
+    /\bsepong\b/i,
+    /\bsange\b/i,
+    /\bcrott?\b/i
+  ];
+
   let offTopicCount = 0;
   let conversationHistory = [];
 
   const updateCounter = () => {
+    if (!counterEl) return;
     counterEl.textContent = "Di luar konteks: " + offTopicCount;
   };
 
@@ -124,6 +149,10 @@ Aturan perilaku:
   const isOnTopic = (text) => {
     const lower = text.toLowerCase();
     return BIO_KEYWORDS.some((kw) => lower.includes(kw));
+  };
+
+  const isJomokOrHomoJoke = (text) => {
+    return JOMOK_PATTERNS.some((rx) => rx.test(text));
   };
 
   const initChat = () => {
@@ -157,18 +186,18 @@ Aturan perilaku:
       updateCounter();
     }
 
-    if (!onTopic && offTopicCount >= 3) {
-      appendMessage("assistant", OFFTODAY_TEMPLATE);
+    if (isJomokOrHomoJoke(userText)) {
+      appendMessage("assistant", JOMOK_REPLY);
       conversationHistory.push(
         { role: "user", content: userText },
-        { role: "assistant", content: OFFTODAY_TEMPLATE }
+        { role: "assistant", content: JOMOK_REPLY }
       );
       return;
     }
 
     const contextDirective = onTopic
       ? "Pertanyaan ini terkait Fahri Kurniawan. Jawab dengan hangat dan akurat."
-      : "Pertanyaan ini di luar konteks Fahri Kurniawan (counter off-topic ke-" + offTopicCount + "). Jawab seperlunya saja (maksimal 1-2 kalimat singkat).";
+      : "Pertanyaan ini di luar konteks biografi Fahri Kurniawan. Jawab sebisanya dengan jelas dan membantu.";
 
     conversationHistory.push({ role: "user", content: userText });
 
@@ -208,4 +237,3 @@ Aturan perilaku:
 </script>
 </body>
 </html>
-
