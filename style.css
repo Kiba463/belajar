@@ -200,4 +200,122 @@ h2 { font-family: var(--font-display); font-size: 40px; font-weight: 600; line-h
     transition: none !important;
     transform: none !important;
   }
+}/* Animated Dark Gradient + Liquid Glass Cards */
+:root[data-theme="dark"] {
+  --bg: #070913;
+  --parchment: rgba(15, 20, 40, 0.55);
+  --pearl: rgba(255, 255, 255, 0.12);
+  --ink: #f5f7ff;
+  --ink-80: #d8dff5;
+  --muted: #b2bddb;
+  --hairline: rgba(255, 255, 255, 0.22);
+  --primary: #4ea8ff;
+  --primary-focus: #79beff;
+  --primary-on-dark: #63b3ff;
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"] body {
+  position: relative;
+  background: #070913;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 15% 10%, rgba(56, 97, 251, 0.34), transparent 60%),
+    radial-gradient(ellipse 70% 55% at 85% 22%, rgba(124, 58, 237, 0.28), transparent 62%),
+    radial-gradient(ellipse 75% 65% at 50% 92%, rgba(14, 165, 233, 0.24), transparent 65%),
+    linear-gradient(135deg, #060811 0%, #0d1329 45%, #16102d 100%);
+  background-size: 180% 180%, 180% 180%, 180% 180%, 220% 220%;
+  animation: darkGradFlow 18s ease-in-out infinite alternate;
+}
+
+:root[data-theme="dark"] body::before {
+  content: "";
+  position: fixed;
+  inset: -15%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 22% 30%, rgba(79, 70, 229, 0.28), transparent 42%),
+    radial-gradient(circle at 78% 68%, rgba(6, 182, 212, 0.22), transparent 45%);
+  filter: blur(42px);
+  animation: darkOrbDrift 22s ease-in-out infinite alternate;
+}
+
+@keyframes darkGradFlow {
+  0% {
+    background-position: 0% 10%, 100% 20%, 50% 90%, 0% 50%;
+  }
+  50% {
+    background-position: 65% 35%, 25% 65%, 80% 20%, 60% 50%;
+  }
+  100% {
+    background-position: 100% 80%, 10% 15%, 20% 70%, 100% 50%;
+  }
+}
+
+@keyframes darkOrbDrift {
+  0% {
+    transform: translate3d(-2%, -2%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(3%, 3%, 0) scale(1.08);
+  }
+}
+
+:root[data-theme="dark"] .tile,
+:root[data-theme="dark"] .tile--light,
+:root[data-theme="dark"] .tile--parchment,
+:root[data-theme="dark"] .tile--dark {
+  background: transparent;
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="dark"] .tile__inner {
+  position: relative;
+  border-radius: 26px;
+  padding: 32px 28px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.11), rgba(16, 22, 46, 0.42));
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 50px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+}
+
+:root[data-theme="dark"] .sub-nav {
+  background: rgba(11, 15, 31, 0.58);
+  border-bottom-color: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.18);
+}
+
+:root[data-theme="dark"] .meta-cell,
+:root[data-theme="dark"] .social-btn,
+:root[data-theme="dark"] .chat-header-card,
+:root[data-theme="dark"] .chat-thread,
+:root[data-theme="dark"] .msg--assistant {
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.12), rgba(15, 20, 42, 0.48));
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 10px 28px rgba(0, 0, 0, 0.32);
+}
+
+:root[data-theme="dark"] .site-footer {
+  background: rgba(9, 13, 28, 0.65);
+  border-top-color: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+@media (max-width: 640px) {
+  :root[data-theme="dark"] .tile__inner {
+    border-radius: 20px;
+    padding: 22px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="dark"] body,
+  :root[data-theme="dark"] body::before {
+    animation: none !important;
+  }
 }

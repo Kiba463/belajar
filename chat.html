@@ -78,13 +78,20 @@ Aturan perilaku:
 
   const toggleBtn = document.getElementById("theme-toggle");
   const root = document.documentElement;
+  const syncThemeLabel = () => {
+    if (!toggleBtn) return;
+    const isDark = root.getAttribute("data-theme") === "dark";
+    toggleBtn.textContent = isDark ? "Gradasi Gelap" : "Mode Terang";
+  };
   const savedTheme = localStorage.getItem("theme");
   if (savedTheme) root.setAttribute("data-theme", savedTheme);
+  syncThemeLabel();
 
   toggleBtn.addEventListener("click", () => {
-    const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
     root.setAttribute("data-theme", next);
     localStorage.setItem("theme", next);
+    syncThemeLabel();
   });
 
   const threadEl = document.getElementById("chat-thread");
